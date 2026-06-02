@@ -1,0 +1,21 @@
+Natural Language Processing: Amazon Reviews for Sentiment
+
+Mandatory components: 
+
+1. Dataset Description & Project Goal
+Source: Amazon Reviews Dataset (Streaming 20,000 text training samples dynamically via kagglehub).
+Objective: To design and deploy an automated text preprocessing and machine learning classification framework capable of accurately sorting unstructured consumer product evaluations into standard binary sentiment pools.
+2. Applied Methodology
+Step 1: Text Preprocessing: Raw text blocks were converted to lowercase, stripped of numerical digits/special punctuation marks using regular expressions (re), tokenized via nltk, and cleaned of filler words (stopwords). Tokens were reduced to base root lemmas using an explicit dictionary lookup via WordNetLemmatizer.
+Step 2: Vectorization Strategy: Implemented a TF-IDF Vectorizer (capped at 5,000 maximum key structural features). You chose this over standard word counts because TF-IDF scales down universally recurring structural tokens (like "product" or "item") and emphasizes unique sentiment descriptors (like "flawed", "defective", or "phenomenal").
+Step 3: Predictive Modeling: Used a high-speed Logistic Regression classifier. This algorithm is computationally lean, runs rapidly on large numeric text feature matrices, and maintains transparent data parsing characteristics.
+3. Core Findings & Model Analytics
+Linguistic Trends: Note that positive classes lean on high-frequency root words like "great", "love", "perfect", and "fast", while negative clusters are dominated by words signaling breakdown or frustration like "returned", "disappointed", "broke", and "waste".
+Performance Metrics: 
+Accuracy: [8656.00%]
+Precision: 0.88
+Recall: 0.88
+F1 Score(weighted): 0.88
+4. Strategic Recommendations & Strategic Conclusions
+Business Automation: Instead of wasting countless human hours reading feedback forms, engineering teams can use this automated engine to detect product defects early. If a sudden spike of negative sentiment drops model metrics within a specific product department, automated warning triggers can flag inventory immediately.
+
